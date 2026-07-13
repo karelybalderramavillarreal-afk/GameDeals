@@ -1,0 +1,44 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="gd-card-panel gd-auth-card">
+            <div class="text-center mb-4">
+                <i class="bi bi-box-arrow-in-right gd-auth-icon"></i>
+                <h1 class="gd-auth-title">Iniciar sesión</h1>
+                <p class="gd-text-muted mb-0">Accede a tu cuenta para guardar favoritos.</p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert gd-alert-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label gd-form-label"></label>
+                    <input asp-for="Correo" class="form-control gd-form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Correo" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label gd-form-label"></label>
+                    <input asp-for="Password" class="form-control gd-form-control" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn gd-btn-primary w-100">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p class="gd-auth-footer text-center mt-4 mb-0">
+                ¿No tienes cuenta?
+                <a asp-controller="Account" asp-action="Register" class="gd-link">Regístrate</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

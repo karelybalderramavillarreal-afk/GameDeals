@@ -1,0 +1,96 @@
+@model DealCardViewModel
+
+@{
+    var detailsLink = ViewData["DetailsLink"] as bool? ?? true;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<article class="gd-deal-card">
+    <div class="gd-deal-card-media">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Title"
+                 class="gd-deal-card-img"
+                 loading="lazy"
+                 onerror="this.classList.add('d-none'); this.nextElementSibling?.classList.remove('d-none');" />
+        }
+        <div class="gd-deal-card-img gd-placeholder-img @(string.IsNullOrEmpty(Model.ImageUrl) ? string.Empty : "d-none")">
+            <i class="bi bi-controller"></i>
+        </div>
+    </div>
+    <div class="gd-deal-card-body">
+        @if (detailsLink && Model.HasGameLink)
+        {
+            <h3 class="gd-deal-card-title">
+                <a asp-controller="Search" asp-action="GameDetails" asp-route-id="@Model.GameId" class="text-decoration-none text-white">
+                    @Model.Title
+                </a>
+            </h3>
+        }
+        else
+        {
+            <h3 class="gd-deal-card-title">@Model.Title</h3>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.StoreName))
+        {
+            <p class="gd-deal-store mb-2">
+                <i class="bi bi-shop me-1"></i>@Model.StoreName
+            </p>
+        }
+
+        <div class="gd-deal-prices">
+            <span class="gd-deal-price-sale">@Model.SalePrice</span>
+            @if (Model.NormalPrice != "N/D" && Model.NormalPrice != Model.SalePrice)
+            {
+                <span class="gd-deal-price-normal">@Model.NormalPrice</span>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Savings) && Model.Savings != "0%" && Model.Savings != "0")
+        {
+            <span class="gd-deal-savings">@Model.Savings</span>
+        }
+        <div class="gd-deal-card-actions">
+            @if (Model.HasDealLink)
+            {
+                <a href="@Model.DealRedirectUrl" target="_blank" rel="noopener noreferrer" class="btn gd-btn-primary btn-sm">
+                    <i class="bi bi-cart me-1"></i>Ver oferta
+                </a>
+            }
+            else
+            {
+                <button type="button" class="btn gd-btn-primary btn-sm" disabled title="Enlace de oferta no disponible">
+                    <i class="bi bi-cart me-1"></i>Ver oferta
+                </button>
+            }
+            @if (Model.HasGameLink)
+            {
+                <a asp-controller="Search" asp-action="GameDetails" asp-route-id="@Model.GameId" class="btn gd-btn-outline btn-sm">
+                    <i class="bi bi-eye me-1"></i>Ver juego
+                </a>
+            }
+            @if (Model.CanAddToWishlist)
+            {
+                <form asp-controller="Wishlist" asp-action="Add" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="GameId" value="@Model.GameId" />
+                    <input type="hidden" name="NombreJuego" value="@Model.Title" />
+                    <input type="hidden" name="Precio" value="@Model.RawSalePrice" />
+                    <input type="hidden" name="Store" value="@Model.StoreName" />
+                    <input type="hidden" name="Imagen" value="@Model.ImageUrl" />
+                    <input type="hidden" name="ReturnUrl" value="@returnUrl" />
+                    <button type="submit" class="btn gd-btn-outline btn-sm" title="Agregar a wishlist">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <button type="button" class="btn gd-btn-outline btn-sm" disabled title="Datos insuficientes para wishlist">
+                    <i class="bi bi-heart"></i>
+                </button>
+            }
+        </div>
+    </div>
+</article>

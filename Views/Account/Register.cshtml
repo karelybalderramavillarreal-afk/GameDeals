@@ -1,0 +1,53 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="gd-card-panel gd-auth-card">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-plus gd-auth-icon"></i>
+                <h1 class="gd-auth-title">Crear cuenta</h1>
+                <p class="gd-text-muted mb-0">Regístrate para administrar tu wishlist.</p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert gd-alert-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label gd-form-label"></label>
+                    <input asp-for="Nombre" class="form-control gd-form-control" placeholder="Tu nombre" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label gd-form-label"></label>
+                    <input asp-for="Correo" class="form-control gd-form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Correo" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label gd-form-label"></label>
+                    <input asp-for="Password" class="form-control gd-form-control" placeholder="Mínimo 6 caracteres" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label gd-form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control gd-form-control" placeholder="Repite tu contraseña" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn gd-btn-primary w-100">
+                    Registrarse
+                </button>
+            </form>
+
+            <p class="gd-auth-footer text-center mt-4 mb-0">
+                ¿Ya tienes cuenta?
+                <a asp-controller="Account" asp-action="Login" class="gd-link">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

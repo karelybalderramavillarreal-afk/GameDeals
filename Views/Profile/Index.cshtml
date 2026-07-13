@@ -1,0 +1,73 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Perfil";
+}
+
+<section class="gd-hero gd-hero-compact">
+    <h1 class="gd-hero-title">
+        <i class="bi bi-person-circle me-2"></i>Mi perfil
+    </h1>
+    <p class="gd-hero-subtitle">Información de tu cuenta en GameDeals.</p>
+</section>
+
+<section>
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert gd-alert-danger d-flex align-items-center mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert gd-alert-success d-flex align-items-center mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @Model.SuccessMessage
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="gd-card-panel gd-profile-card">
+                <h2 class="gd-section-title mb-4">
+                    <i class="bi bi-person"></i>
+                    Datos personales
+                </h2>
+                <dl class="gd-profile-list">
+                    <div class="gd-profile-row">
+                        <dt>Nombre</dt>
+                        <dd>@Model.Nombre</dd>
+                    </div>
+                    <div class="gd-profile-row">
+                        <dt>Correo</dt>
+                        <dd>@Model.Correo</dd>
+                    </div>
+                    <div class="gd-profile-row">
+                        <dt>Fecha de registro</dt>
+                        <dd>@Model.FechaRegistro</dd>
+                    </div>
+                </dl>
+                <a asp-controller="Profile" asp-action="Edit" class="btn gd-btn-primary">
+                    <i class="bi bi-pencil me-1"></i>Editar perfil
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="gd-card-panel">
+                <h2 class="gd-section-title mb-3">
+                    <i class="bi bi-bar-chart"></i>
+                    Resumen
+                </h2>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="gd-stat-card">
+                            <span class="gd-stat-value">@Model.DiasActivo</span>
+                            <span class="gd-stat-label">Días activo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

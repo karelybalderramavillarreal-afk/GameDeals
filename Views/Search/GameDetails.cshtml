@@ -1,0 +1,141 @@
+@model GameDetailsViewModel
+@{
+    ViewData["Title"] = Model.IsFound ? Model.Title : "Detalle del juego";
+}
+
+<section class="gd-hero gd-hero-compact">
+    <a asp-controller="Search" asp-action="Index" class="gd-back-link">
+        <i class="bi bi-arrow-left me-1"></i>Volver a búsqueda
+    </a>
+
+    @if (!Model.IsFound)
+    {
+        <h1 class="gd-hero-title mt-3">Juego no encontrado</h1>
+        <p class="gd-hero-subtitle">@(Model.ErrorMessage ?? "No se pudo cargar la información del juego.")</p>
+    }
+    else
+    {
+        <h1 class="gd-hero-title mt-3">@Model.Title</h1>
+        <p class="gd-hero-subtitle">Comparación de precios entre tiendas digitales.</p>
+    }
+</section>
+
+@if (!Model.IsFound)
+{
+    <section>
+        <div class="gd-card-panel text-center py-5">
+            <i class="bi bi-controller gd-empty-icon"></i>
+            <p class="gd-text-muted mb-0 mt-3">Intenta buscar otro juego o vuelve más tarde.</p>
+            <a asp-controller="Search" asp-action="Index" class="btn gd-btn-primary mt-4">
+                <i class="bi bi-search me-1"></i>Ir a búsqueda
+            </a>
+        </div>
+    </section>
+}
+else
+{
+    <section>
+        <div class="gd-card-panel">
+            <div class="row align-items-center g-4">
+                <div class="col-md-3">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl"
+                             alt="@Model.Title"
+                             class="gd-game-detail-img w-100 rounded"
+                             loading="lazy"
+                             onerror="this.classList.add('d-none'); this.nextElementSibling?.classList.remove('d-none');" />
+                    }
+                    <div class="gd-game-detail-img gd-placeholder-img @(string.IsNullOrEmpty(Model.ImageUrl) ? string.Empty : "d-none")">
+                        <i class="bi bi-controller"></i>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="gd-badge">PC</span>
+                        @if (!string.IsNullOrEmpty(Model.CheapestPrice))
+                        {
+                            <span class="gd-badge">Mejor precio: @Model.CheapestPrice</span>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.CheapestStoreName))
+                        {
+                            <span class="gd-badge">@Model.CheapestStoreName</span>
+                        }
+                    </div>
+                    <p class="gd-text-muted mb-0">
+                        Precios obtenidos de CheapShark. Compara ofertas entre tiendas antes de comprar.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gd-section-header mt-4">
+            <h2 class="gd-section-title">
+                <i class="bi bi-shop"></i>
+                Comparar precios
+            </h2>
+        </div>
+
+        @if (!Model.HasDeals)
+        {
+            <div class="gd-card-panel text-center py-5">
+                <i class="bi bi-shop gd-empty-icon"></i>
+                <p class="gd-text-muted mb-0 mt-3">No hay ofertas disponibles para este juego en este momento.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive gd-card-panel p-0">
+                <table class="table gd-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tienda</th>
+                            <th>Precio normal</th>
+                            <th>Precio oferta</th>
+                            <th>Descuento</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var deal in Model.Deals)
+                        {
+                            <tr>
+                                <td><i class="bi bi-bag me-2"></i>@deal.StoreName</td>
+                                <td class="gd-text-muted text-decoration-line-through">@deal.NormalPrice</td>
+                                <td class="gd-price-highlight">@deal.SalePrice</td>
+                                <td><span class="gd-deal-savings mb-0">@deal.Savings</span></td>
+                                <td class="text-end">
+                                    @if (!string.IsNullOrEmpty(deal.DealRedirectUrl))
+                                    {
+                                        <a href="@deal.DealRedirectUrl" target="_blank" rel="noopener noreferrer" class="btn gd-btn-primary btn-sm">
+                                            Ver oferta
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn gd-btn-primary btn-sm" disabled>Ver oferta</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <div class="mt-3">
+            <form asp-controller="Wishlist" asp-action="Add" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="GameId" value="@Model.GameId" />
+                <input type="hidden" name="NombreJuego" value="@Model.Title" />
+                <input type="hidden" name="Precio" value="@Model.RawCheapestPrice" />
+                <input type="hidden" name="Store" value="@(string.IsNullOrWhiteSpace(Model.CheapestStoreName) ? "Mejor oferta" : Model.CheapestStoreName)" />
+                <input type="hidden" name="Imagen" value="@Model.ImageUrl" />
+                <input type="hidden" name="ReturnUrl" value="@($"{Context.Request.Path}{Context.Request.QueryString}")" />
+                <button type="submit" class="btn gd-btn-outline">
+                    <i class="bi bi-heart me-1"></i>Agregar a Wishlist
+                </button>
+            </form>
+        </div>
+    </section>
+}

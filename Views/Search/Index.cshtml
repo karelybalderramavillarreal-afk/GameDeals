@@ -1,0 +1,73 @@
+@model SearchViewModel
+@{
+    ViewData["Title"] = "Buscar juegos";
+}
+
+<section class="gd-hero">
+    <h1 class="gd-hero-title">
+        <i class="bi bi-search me-2"></i>Buscar juegos
+    </h1>
+    <p class="gd-hero-subtitle">
+        Encuentra videojuegos y compara precios entre distintas tiendas digitales.
+    </p>
+</section>
+
+<section class="gd-search-section">
+    <div class="gd-card-panel">
+        <form asp-action="Index" method="get" class="gd-search-form">
+            <div class="input-group">
+                <span class="input-group-text gd-input-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text"
+                       name="title"
+                       class="form-control gd-form-control"
+                       placeholder="Escribe el nombre de un videojuego..."
+                       value="@Model.Title"
+                       autocomplete="off" />
+                <button type="submit" class="btn gd-btn-primary">
+                    Buscar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert gd-alert-warning d-flex align-items-center mt-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+        </div>
+    }
+    else if (Model.HasSearched)
+    {
+        <div class="gd-section-header mt-4">
+            <h2 class="gd-section-title">
+                <i class="bi bi-grid"></i>
+                Resultados
+            </h2>
+            <span class="gd-badge">@Model.Results.Count resultado@(Model.Results.Count == 1 ? string.Empty : "s")</span>
+        </div>
+
+        @if (!Model.HasResults)
+        {
+            <div class="gd-card-panel text-center py-5 mt-3">
+                <i class="bi bi-search gd-empty-icon"></i>
+                <p class="gd-text-muted mb-0 mt-3">
+                    No se encontraron juegos para "<strong>@Model.Title</strong>".
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var game in Model.Results)
+                {
+                    <div class="col-sm-6 col-lg-4">
+                        <partial name="_DealCard" model="game" view-data="@(new ViewDataDictionary(ViewData) { ["DetailsLink"] = true })" />
+                    </div>
+                }
+            </div>
+        }
+    }
+</section>

@@ -1,0 +1,61 @@
+@model EditProfileViewModel
+@{
+    ViewData["Title"] = "Editar perfil";
+}
+
+<section class="gd-hero gd-hero-compact">
+    <a asp-controller="Profile" asp-action="Index" class="gd-back-link">
+        <i class="bi bi-arrow-left me-1"></i>Volver al perfil
+    </a>
+    <h1 class="gd-hero-title mt-3">
+        <i class="bi bi-pencil me-2"></i>Editar perfil
+    </h1>
+    <p class="gd-hero-subtitle">Actualiza tu nombre o contraseña.</p>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="gd-card-panel">
+            <form asp-controller="Profile" asp-action="Edit" method="post">
+                <div asp-validation-summary="All" class="alert gd-alert-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label gd-form-label"></label>
+                    <input asp-for="Nombre" class="form-control gd-form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label gd-form-label"></label>
+                    <input asp-for="Correo" class="form-control gd-form-control" readonly />
+                    <span class="gd-text-muted small">El correo no puede modificarse.</span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NewPassword" class="form-label gd-form-label"></label>
+                    <input asp-for="NewPassword" class="form-control gd-form-control" placeholder="Dejar vacío para no cambiar" />
+                    <span asp-validation-for="NewPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label gd-form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control gd-form-control" placeholder="Repite la nueva contraseña" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn gd-btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>Guardar cambios
+                    </button>
+                    <a asp-controller="Profile" asp-action="Index" class="btn gd-btn-outline">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
